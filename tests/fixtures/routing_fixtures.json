@@ -1,0 +1,11 @@
+{
+  "KSC->VIE": {
+    "mode": "BUS",
+    "amount_eur": "95.00",
+    "is_total_for_party": true,
+    "provider": "offline-fixture",
+    "is_estimated": true,
+    "eta_minutes": 360,
+    "transfer_notes": ["Priamy spoj alebo prestup v KE/BA"]
+  }
+}

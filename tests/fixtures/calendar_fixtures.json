@@ -1,0 +1,10 @@
+[
+  {
+    "event_id": "fix-001",
+    "start": "2026-05-10T08:00:00Z",
+    "end": "2026-05-10T10:00:00Z",
+    "priority": "HIGH",
+    "title": "Interny blok",
+    "location": "Lab"
+  }
+]

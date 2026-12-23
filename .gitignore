@@ -1,0 +1,30 @@
+﻿# Python / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local SQLite databases, checkpoints & backups (Privacy Boundary)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.sqlite-journal
+*.manifest.json
+backups/
+snapshots/
+
+# Local calendar files & secrets
+*.ics
+.env
+.env.*
+
+# Windows
+Thumbs.db
+Desktop.ini
