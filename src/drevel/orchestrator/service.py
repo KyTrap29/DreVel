@@ -215,7 +215,7 @@ class SuiteOrchestrator:
             end_at=datetime.combine(end_date, time.max, tzinfo=timezone.utc),
             priority=PriorityLevel.MEDIUM,
             location=destination,
-        ).validate_time_range()
+        )
 
         filters["start_date"] = start_date.isoformat()
         filters["end_date"] = end_date.isoformat()

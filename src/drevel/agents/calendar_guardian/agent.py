@@ -135,15 +135,16 @@ class CalendarGuardianAgent:
                     events_with_location,
                     key=lambda ev: abs((_ensure_aware(ev.end) - req_start).total_seconds()),
                 )
-                result = self.routing_connector.estimate_leg(
+                raw_result: object = self.routing_connector.estimate_leg(
                     closest.location or "",
                     req.location,
                     round_trip=False,
                     nights=0,
                 )
-                if inspect.isawaitable(result):
-                    result = await result
-                eta = getattr(result, "eta_minutes", None)
+                resolved_result = (
+                    await raw_result if inspect.isawaitable(raw_result) else raw_result
+                )
+                eta = getattr(resolved_result, "eta_minutes", None)
                 if eta is not None:
                     return max(0, int(eta))
         return max(0, self.default_same_day_eta_minutes)

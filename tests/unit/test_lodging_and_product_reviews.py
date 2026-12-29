@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -12,8 +11,6 @@ from fastapi.testclient import TestClient
 from drevel.agents.calendar_guardian import ApprovalStore, CalendarGuardianAgent
 from drevel.agents.review_analyst import ReviewAnalystAgent
 from drevel.agents.travel_planner import TravelPlannerAgent
-from drevel.contracts.enums import PartyMode
-from drevel.contracts.travel import PartyConfig
 from drevel.core.cache import SQLiteTTLCache
 from drevel.core.llm_router import LLMResult
 from drevel.data import (

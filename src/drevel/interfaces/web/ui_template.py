@@ -174,6 +174,48 @@ HTML_SHELL = r"""<!doctype html>
       white-space: pre-wrap;
       margin-bottom: 0.85rem;
     }
+    .chat-history {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 0.35rem 0.15rem;
+      margin-bottom: 0.85rem;
+    }
+    .chat-bubble {
+      max-width: 82%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .chat-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-bubble.assistant {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
     .alert {
       border-radius: 8px;
       padding: 0.8rem 1rem;
@@ -250,10 +292,11 @@ HTML_SHELL = r"""<!doctype html>
       <div id="planner-results" class="hidden">
         <section class="panel">
           <div class="row" style="justify-content:space-between; margin-bottom:0.5rem;">
-            <h3 style="margin:0;" data-i18n="assistant_reply">Odpoveď agenta</h3>
+            <h3 style="margin:0;" data-i18n="conversation_title">Konverzácia</h3>
             <span class="badge" id="result-status-badge"></span>
           </div>
-          <div class="reply-box" id="reply-text"></div>
+          <div class="chat-history" id="chat-history"></div>
+          <div class="reply-box hidden" id="reply-text"></div>
           <div id="warnings-box"></div>
           <div id="safety-box"></div>
 
@@ -527,6 +570,9 @@ HTML_SHELL = r"""<!doctype html>
         message_placeholder: "Napr. Chcem ísť z Prešova do Ríma na 3 noci, 2 osoby, rozpočet 600 eur",
         send: "Odoslať",
         assistant_reply: "Odpoveď agenta",
+        conversation_title: "Konverzácia",
+        role_user: "Ty",
+        role_assistant: "DreVel",
         approve: "Schváliť presun",
         reject: "Zamietnuť",
         save_to_calendar: "Zapísať výlet do kalendára",
@@ -603,6 +649,9 @@ HTML_SHELL = r"""<!doctype html>
         message_placeholder: "e.g. From Bratislava to Rome for 3 nights, 2 people, budget 600 eur",
         send: "Send",
         assistant_reply: "Agent Reply",
+        conversation_title: "Conversation",
+        role_user: "You",
+        role_assistant: "DreVel",
         approve: "Approve reschedule",
         reject: "Reject",
         save_to_calendar: "Save trip to calendar",
@@ -681,6 +730,52 @@ HTML_SHELL = r"""<!doctype html>
     let pendingCalendarWrite = null;
     const clearedSecrets = new Set();
     const CSRF_TOKEN = (document.querySelector('meta[name="drevel-csrf"]') || {}).content || "";
+
+    function chatStorageKey() {
+      const tid = (document.getElementById("thread_id")?.value || "default").trim() || "default";
+      return `drevel_chat_${tid}`;
+    }
+
+    function loadChatHistory() {
+      try {
+        const raw = localStorage.getItem(chatStorageKey());
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveChatHistory(entries) {
+      try {
+        localStorage.setItem(chatStorageKey(), JSON.stringify(entries.slice(-40)));
+      } catch {}
+    }
+
+    function renderChatHistory() {
+      const t = I18N[lang] || I18N.sk;
+      const box = document.getElementById("chat-history");
+      if (!box) return;
+      const entries = loadChatHistory();
+      box.innerHTML = entries.map(item =>
+        `<div class="chat-bubble ${item.role === 'user' ? 'user' : 'assistant'}">` +
+          `<div class="chat-meta"><strong>${esc(item.role === 'user' ? t.role_user : t.role_assistant)}</strong><span>${esc(item.time || "")}</span></div>` +
+          `<div class="chat-text">${esc(item.text)}</div>` +
+        `</div>`
+      ).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendChatMessage(role, text) {
+      if (!text) return;
+      const entries = loadChatHistory();
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      entries.push({ role, text, time: `${hh}:${mm}` });
+      saveChatHistory(entries);
+      renderChatHistory();
+    }
 
     function postJson(url, body) {
       return fetch(url, {
@@ -769,11 +864,16 @@ HTML_SHELL = r"""<!doctype html>
       return html;
     }
 
-    function renderTurn(data) {
+    function renderTurn(data, options = {}) {
       const t = I18N[lang] || I18N.sk;
       document.getElementById("planner-results").classList.remove("hidden");
       document.getElementById("output").textContent = JSON.stringify(data, null, 2);
       document.getElementById("reply-text").textContent = data.reply || "";
+      if (options.recordAssistant !== false && data.reply) {
+        appendChatMessage("assistant", data.reply);
+      } else {
+        renderChatHistory();
+      }
 
       const statusBadge = document.getElementById("result-status-badge");
       statusBadge.textContent = data.status || "completed";
@@ -980,11 +1080,17 @@ HTML_SHELL = r"""<!doctype html>
     document.getElementById("turn-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const sendBtn = document.getElementById("send-btn");
+      const msgInput = document.getElementById("message");
+      const msgText = msgInput.value.trim();
+      if (!msgText) return;
+      appendChatMessage("user", msgText);
+      document.getElementById("planner-results").classList.remove("hidden");
+      msgInput.value = "";
       sendBtn.disabled = true;
       try {
         const resp = await postJson("/api/turn", {
             thread_id: document.getElementById("thread_id").value.trim() || "default",
-            message: document.getElementById("message").value,
+            message: msgText,
           });
         renderTurn(await resp.json());
       } finally {
@@ -992,10 +1098,16 @@ HTML_SHELL = r"""<!doctype html>
       }
     });
 
+    document.getElementById("thread_id").addEventListener("change", () => {
+      renderChatHistory();
+    });
+
     document.getElementById("reset-thread-btn").addEventListener("click", async () => {
       const t = I18N[lang] || I18N.sk;
       const tid = document.getElementById("thread_id").value.trim() || "default";
       await postJson("/api/reset", { thread_id: tid });
+      try { localStorage.removeItem(chatStorageKey()); } catch {}
+      renderChatHistory();
       document.getElementById("planner-results").classList.add("hidden");
       document.getElementById("message").value = "";
       alert(t.reset_ok);

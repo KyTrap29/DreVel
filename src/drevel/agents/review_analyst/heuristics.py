@@ -4,7 +4,7 @@ import re
 from datetime import date, datetime, timezone
 from typing import Literal
 
-from drevel.contracts import DealbreakerFlag, ReviewItem
+from drevel.contracts import DealbreakerCategory, DealbreakerFlag, ReviewItem
 
 DealbreakerCategoryLiteral = Literal["bedbugs", "mold", "safety", "hygiene"]
 
@@ -231,7 +231,7 @@ def detect_dealbreakers(reviews: list[ReviewItem]) -> list[DealbreakerFlag]:
                         seen.add(dedup_key)
                         flags.append(
                             DealbreakerFlag(
-                                category=category,
+                                category=DealbreakerCategory(category),
                                 evidence_excerpt=excerpt,
                                 review_date=item.review_date,
                             )

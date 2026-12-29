@@ -272,14 +272,14 @@ class LLMRouter:
             )
             if not allow_fallback:
                 raise LLMRouterError(error_msg)
-            fallback_parsed: ModelT | None = (
+            blocked_fallback: ModelT | None = (
                 fallback_factory() if fallback_factory is not None else None
             )
             return LLMResult(
                 content="{}",
                 model=self.config.model,
                 used_fallback=True,
-                parsed=fallback_parsed,
+                parsed=blocked_fallback,
                 error=error_msg,
                 provider=self.config.provider,
                 from_cache=False,

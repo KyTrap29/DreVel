@@ -9,6 +9,7 @@ from pathlib import Path
 
 from drevel.contracts.calendar import InternalCalendarEvent
 from drevel.contracts.enums import PriorityLevel
+from drevel.data.google_calendar import GoogleCalendarStorage
 from drevel.data.protocols import CalendarStorage
 
 
@@ -366,8 +367,6 @@ class CalDavCalendarStorage:
             return bool(reschedule(event_id, new_start, new_end))
         return False
 
-
-from drevel.data.google_calendar import GoogleCalendarStorage
 
 __all__ = [
     "CalDavCalendarStorage",

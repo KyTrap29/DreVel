@@ -46,11 +46,11 @@ async def _maybe_await(value: Any) -> Any:
 class CalendarGuardianProtocol(Protocol):
     def check_availability(
         self, req: CalendarWriteRequest, eta_minutes: int | None = None
-    ) -> tuple[PrivacyFreeBusyResponse, Any]: ...
+    ) -> Any: ...
 
 
 class ReviewAnalystProtocol(Protocol):
-    def analyze(self, subject_type: str, reviews: list[ReviewItem]) -> ReviewAnalysisReport: ...
+    def analyze(self, subject_type: str, reviews: list[ReviewItem]) -> Any: ...
 
 
 class _NLPFilterPatch(BaseModel):
@@ -238,24 +238,28 @@ class TravelPlannerAgent:
                 search_start = None if is_past_date else filters.start_date
                 search_end = None if is_past_date else filters.end_date
                 lookup_nights = filters.nights or 3
+                find_windows_fn = (
+                    getattr(self.calendar_guardian, "find_free_windows", None)
+                    if self.calendar_guardian is not None
+                    else None
+                )
                 if (
                     search_start is None
                     and not is_past_date
-                    and self.calendar_guardian is not None
-                    and callable(getattr(self.calendar_guardian, "find_free_windows", None))
+                    and callable(find_windows_fn)
                 ):
                     if filters.target_month is not None:
                         win_start, win_horizon = _resolve_month_window(
                             filters.target_month,
                             filters.target_year,
                         )
-                        suggested_free_windows = self.calendar_guardian.find_free_windows(
+                        suggested_free_windows = find_windows_fn(
                             nights=lookup_nights,
                             search_start=win_start,
                             horizon_days=win_horizon,
                         )
                     else:
-                        suggested_free_windows = self.calendar_guardian.find_free_windows(
+                        suggested_free_windows = find_windows_fn(
                             nights=lookup_nights,
                             horizon_days=self.free_window_horizon_days,
                         )
@@ -383,7 +387,7 @@ class TravelPlannerAgent:
                     review_report = await _maybe_await(analyze_fn("lodging", review_items))
                 else:
                     degraded = True
-                    review_report = ReviewAnalysisReport(target_name=target_name).sync_hard_fail()
+                    review_report = ReviewAnalysisReport(target_name=target_name)
                     warnings.append("ReviewAnalystAgent nie je injektovaný; report je prázdny.")
 
         # 6. Prepojenie na Agenta 3 (len cez PrivacyFreeBusyResponse)
@@ -398,7 +402,7 @@ class TravelPlannerAgent:
                 end_at=window_end,
                 priority=PriorityLevel.MEDIUM,
                 location=filters.destination,
-            ).validate_time_range()
+            )
 
             if run_subagents:
                 check_fn = getattr(self.calendar_guardian, "check_availability", None)

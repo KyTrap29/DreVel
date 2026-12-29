@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import sqlite3
 import sys
 import types
@@ -27,7 +26,6 @@ from drevel.agents.travel_planner import (
 from drevel.bootstrap import build_suite
 from drevel.contracts import (
     CalendarWriteRequest,
-    InternalCalendarEvent,
     LegCost,
     PartyConfig,
     PartyMode,

@@ -19,7 +19,7 @@ class CalendarWriteRequest(BaseModel):
     notes: str | None = None
 
     @model_validator(mode="after")
-    def validate_time_range(self) -> "CalendarWriteRequest":
+    def validate_time_range(self) -> CalendarWriteRequest:
         if self.end_at <= self.start_at:
             raise ValueError("end_at musí byť po start_at.")
         return self
@@ -58,7 +58,7 @@ class PrivacyFreeBusyResponse(BaseModel):
     conflict_count: int = Field(default=0, ge=0)
 
     @model_validator(mode="after")
-    def validate_window(self) -> "PrivacyFreeBusyResponse":
+    def validate_window(self) -> PrivacyFreeBusyResponse:
         if self.window_end <= self.window_start:
             raise ValueError("window_end musí byť po window_start.")
         if not self.is_busy and self.conflict_count > 0:
@@ -76,7 +76,7 @@ class FreeWindow(BaseModel):
     end_date: date
 
     @model_validator(mode="after")
-    def validate_dates(self) -> "FreeWindow":
+    def validate_dates(self) -> FreeWindow:
         if self.end_date < self.start_date:
             raise ValueError("end_date nesmie byť pred start_date.")
         return self

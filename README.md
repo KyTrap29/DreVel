@@ -11,6 +11,19 @@ It combines three specialized agents (**Travel Planner**, **Review & Risk Analys
 
 ---
 
+## Screenshots
+
+### Multi-Agent Trip Planner (Conversation History · 3 Hotels · Dealbreaker Warning · One-Click Calendar)
+![DreVel Trip Planner](docs/screenshots/planner.png)
+
+### 0 EUR Cross-Site Product Review Analysis (Name or Shop URL)
+![DreVel Product Reviews](docs/screenshots/product_reviews.png)
+
+### Local-First BYOK Settings (Masked Keys · OS User Profile Storage)
+![DreVel Settings](docs/screenshots/settings.png)
+
+---
+
 ## Why This Project Exists (Portfolio & Engineering Overview)
 
 DreVel was designed and engineered as a production-minded demonstration of modern **Agentic AI**, **Application Security**, and **Full-Stack Python Architecture**:
@@ -23,7 +36,7 @@ DreVel was designed and engineered as a production-minded demonstration of moder
 | **Web & API Security Hardening** | Localhost `127.0.0.1` Web UI protected with loopback `Host` allowlist (anti-DNS rebinding), `Sec-Fetch-Site` + `Origin` + per-session `X-DreVel-CSRF` tokens, strict CSP headers, **SSRF protection** (DNS IP validation + redirect validation + body cap) on product URL fetches, and automatic secret redaction in HTTP exceptions/logs. |
 | **Deterministic Financial Math** | All pricing, round-trip airport feeders, group discounts, and **Value-of-Time (VoT)** route scoring use `Decimal` (`ROUND_HALF_UP`) — never LLM-guessed math or `float`. |
 | **Resilient Hybrid AI & Data** | Supports **Google Gemini API** (default), **Ollama** (local offline), and **OpenAI-compatible** providers; **3,245+ public-domain airports** (OurAirports) with Haversine nearest-hub lookup & Slovak inflection handling; **3 hotel choices** with at least 1 dealbreaker-free option guaranteed; **0 EUR hybrid cross-site product review search** (Gemini Google Search Grounding → SerpApi fallback → offline manual mode). |
-| **Cross-Platform DX & Testing** | One-click launchers for **Windows**, **macOS**, and **Linux**; OS-profile secret storage (`~/.config/drevel/` / `%APPDATA%\DreVel\`); bilingual **SK / EN** UI; **90+ offline unit, contract, and integration tests** running on GitHub Actions across Linux, macOS, and Windows. |
+| **Cross-Platform DX & Quality Gates** | One-click launchers for **Windows**, **macOS**, and **Linux**; OS-profile secret storage (`~/.config/drevel/` / `%APPDATA%\DreVel\`); bilingual **SK / EN** UI with conversation history bubbles; **95+ offline unit, contract, and integration tests** + **`ruff`** linting + **`mypy`** static type checking + automated **dealbreaker evaluation benchmark** running on GitHub Actions across Linux, macOS, and Windows. |
 
 See [docs/architecture.md](docs/architecture.md) and [docs/security.md](docs/security.md) for the deep-dive architecture and threat model.
 
@@ -166,12 +179,33 @@ DreVel/
 
 ---
 
-## Development & Testing
+## Development, Quality Gates & Benchmarks
 
 ```bash
 pip install -e ".[dev,web,gcal]"
+
+# Unit, contract, integration & security tests (100% offline)
 pytest -q
+
+# Static analysis & linting
+ruff check src tests scripts
+mypy src/drevel
+
+# Reproducible dealbreaker detection benchmark (30 EN/SK reviews incl. negations)
+python scripts/eval_dealbreakers.py --min-f1 0.95
 ```
+
+### Dealbreaker Detection Benchmark (`scripts/eval_dealbreakers.py`)
+
+Evaluated on 30 bilingual (EN & SK) reviews covering all 4 hard-fail categories, inflected Slovak forms, clause-boundary mixed sentences (e.g., *"No bedbugs at all, however there was black mold in the shower"*), explicit negations (*"žiadne ploštice"*, *"bez plesne"*, *"free of cockroaches"*), and ordinary non-dealbreaker complaints:
+
+| Category | TP | FP | FN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| `bedbugs` | 5 | 0 | 0 | 100% | 100% | 100% |
+| `mold` | 7 | 0 | 0 | 100% | 100% | 100% |
+| `safety` | 4 | 0 | 0 | 100% | 100% | 100% |
+| `hygiene` | 4 | 0 | 0 | 100% | 100% | 100% |
+| **Overall (30 cases)** | **19** | **0** | **0** | **100%** | **100%** | **100% (FPR: 0%)** |
 
 Regenerate the bundled OurAirports dataset (Public Domain):
 ```bash
