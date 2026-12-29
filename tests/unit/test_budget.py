@@ -1,9 +1,9 @@
 from decimal import Decimal
 import pytest
 
-from agent_suite.contracts.enums import PartyMode, TransportMode
-from agent_suite.contracts.travel import LegCost, PartyConfig
-from agent_suite.agents.travel_planner.budget import (
+from drevel.contracts.enums import PartyMode, TransportMode
+from drevel.contracts.travel import LegCost, PartyConfig
+from drevel.agents.travel_planner.budget import (
     FeederOption,
     evaluate_budget,
     select_best_feeder,
@@ -136,7 +136,7 @@ def test_evaluate_budget_totals_and_degraded_flag() -> None:
         is_estimated=True,   # nastaví degraded_data=True
     )
     lodging = LegCost(
-        mode=TransportMode.OTHER, 
+        mode=TransportMode.OTHER,
         amount_eur=Decimal("200.00"),
         is_total_for_party=True,
         is_round_trip=True,

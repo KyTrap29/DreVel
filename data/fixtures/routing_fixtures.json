@@ -1,0 +1,122 @@
+{
+  "PRESOV->KSC": {
+    "mode": "TRAIN",
+    "amount_eur": "4.20",
+    "is_total_for_party": false,
+    "provider": "ZSSK",
+    "is_estimated": true,
+    "eta_minutes": 45,
+    "source_url": "https://www.zssk.sk/",
+    "transfer_notes": ["Osobný vlak/REX Prešov -> Košice + MHD/taxi na letisko KSC"]
+  },
+  "PRESOV->VIE": {
+    "mode": "BUS",
+    "amount_eur": "68.00",
+    "is_total_for_party": false,
+    "provider": "FlixBus",
+    "is_estimated": true,
+    "eta_minutes": 395,
+    "source_url": "https://www.flixbus.sk/",
+    "transfer_notes": ["Autobus Prešov -> Bratislava -> Letisko Viedeň (VIE)"]
+  },
+  "PRESOV->KRK": {
+    "mode": "BUS",
+    "amount_eur": "38.00",
+    "is_total_for_party": false,
+    "provider": "FlixBus",
+    "is_estimated": true,
+    "eta_minutes": 265,
+    "source_url": "https://www.flixbus.sk/",
+    "transfer_notes": ["Spoj cez Poprad/Nowy Sącz alebo priamy diaľkový bus do Krakova (KRK)"]
+  },
+  "PRESOV->BUD": {
+    "mode": "BUS",
+    "amount_eur": "36.00",
+    "is_total_for_party": false,
+    "provider": "FlixBus",
+    "is_estimated": true,
+    "eta_minutes": 290,
+    "source_url": "https://www.flixbus.sk/",
+    "transfer_notes": ["Spoj cez Košice do Budapešti (BUD)"]
+  },
+  "PRESOV->BTS": {
+    "mode": "TRAIN",
+    "amount_eur": "42.00",
+    "is_total_for_party": false,
+    "provider": "ZSSK",
+    "is_estimated": true,
+    "eta_minutes": 350,
+    "source_url": "https://www.zssk.sk/",
+    "transfer_notes": ["Vlak cez Kysak/Košice do Bratislavy + MHD na letisko BTS"]
+  },
+  "KSC->VIE": {
+    "mode": "BUS",
+    "amount_eur": "95.00",
+    "is_total_for_party": true,
+    "provider": "FlixBus",
+    "is_estimated": true,
+    "eta_minutes": 360,
+    "source_url": "https://www.flixbus.sk/",
+    "transfer_notes": ["Priamy spoj alebo prestup v KE/BA"]
+  },
+  "KSC->BUD": {
+    "mode": "BUS",
+    "amount_eur": "32.00",
+    "is_total_for_party": false,
+    "provider": "FlixBus",
+    "is_estimated": true,
+    "eta_minutes": 240,
+    "source_url": "https://www.flixbus.sk/",
+    "transfer_notes": ["Priamy autobus Košice -> Letisko Budapešť"]
+  },
+  "KSC->BTS": {
+    "mode": "TRAIN",
+    "amount_eur": "38.00",
+    "is_total_for_party": false,
+    "provider": "ZSSK",
+    "is_estimated": true,
+    "eta_minutes": 310,
+    "source_url": "https://www.zssk.sk/",
+    "transfer_notes": ["Rýchlik/IC ZSSK"]
+  },
+  "BTS->VIE": {
+    "mode": "BUS",
+    "amount_eur": "24.00",
+    "is_total_for_party": false,
+    "provider": "RegioJet",
+    "is_estimated": true,
+    "eta_minutes": 65,
+    "source_url": "https://www.regiojet.sk/",
+    "transfer_notes": ["Priamy autobus na letisko VIE"]
+  },
+  "ZILINA->BTS": {
+    "mode": "TRAIN",
+    "amount_eur": "22.00",
+    "is_total_for_party": false,
+    "provider": "ZSSK",
+    "is_estimated": true,
+    "eta_minutes": 145,
+    "source_url": "https://www.zssk.sk/",
+    "transfer_notes": ["Expres/Rýchlik ZSSK do Bratislavy"]
+  },
+  "ZILINA->VIE": {
+    "mode": "BUS",
+    "amount_eur": "44.00",
+    "is_total_for_party": false,
+    "provider": "RegioJet",
+    "is_estimated": true,
+    "eta_minutes": 210,
+    "source_url": "https://www.regiojet.sk/",
+    "transfer_notes": ["Spoj cez Bratislavu na letisko VIE"]
+  },
+  "ZILINA->KRK": {
+    "mode": "BUS",
+    "amount_eur": "28.00",
+    "is_total_for_party": false,
+    "provider": "FlixBus",
+    "is_estimated": true,
+    "eta_minutes": 190,
+    "source_url": "https://www.flixbus.sk/",
+    "transfer_notes": ["Regionálny bus na letisko KRK"]
+  }
+}

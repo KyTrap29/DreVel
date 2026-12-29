@@ -1,0 +1,68 @@
+[paths]
+fixtures_dir = "data/fixtures"
+runtime_dir = "data/runtime"
+calendar_ics = "data/fixtures/demo_calendar.ics"
+routing_fixtures = "data/fixtures/routing_fixtures.json"
+advisory_fixtures = "data/fixtures/advisory_fixtures.json"
+reviews_fixtures = "data/fixtures/reviews_fixtures.json"
+flight_catalog = "data/fixtures/flight_catalog.json"
+lodging_catalog = "data/fixtures/lodging_catalog.json"
+airports_dataset = "data/fixtures/airports.csv"
+approvals_db = "data/runtime/approvals.sqlite"
+checkpoints_db = "data/runtime/orchestrator_checkpoints.sqlite"
+cache_db = "data/runtime/cache.sqlite"
+
+[llm]
+# Supported providers: "gemini", "ollama", "openai_compatible"
+# Personal overrides are stored in your OS user profile (~/.config/drevel/user.toml or %APPDATA%\DreVel\user.toml).
+provider = "gemini"
+base_url = "https://generativelanguage.googleapis.com"
+model = "gemini-flash-latest"
+api_key_env = "GEMINI_API_KEY"
+timeout_sec = 30.0
+max_retries = 2
+retry_backoff_sec = 0.5
+num_ctx = 4096
+temperature = 0.1
+cache_ttl_sec = 3600
+
+[llm.cloud]
+enabled = false
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+timeout_sec = 30.0
+max_retries = 1
+
+[approvals]
+ttl_minutes = 30
+default_same_day_eta_minutes = 90
+
+[budget]
+vo_t_eur_per_hour = "12.00"
+enable_group_discounts = true
+
+[calendar]
+backend = "auto"
+calendar_id = "primary"
+credentials_path = "data/runtime/google_credentials.json"
+token_path = "data/runtime/google_token.json"
+free_window_horizon_days = 30
+
+[search]
+serpapi_api_key_env = "SERPAPI_API_KEY"
+serpapi_base_url = "https://serpapi.com"
+max_live_hubs = 2
+google_places_api_key_env = "GOOGLE_PLACES_API_KEY"
+live_osrm_enabled = false
+
+[web]
+host = "127.0.0.1"
+port = 8765
+title = "DreVel — Dream traVel (Local UI)"
+
+[ui]
+language = "sk"
+default_thread_id = "default"
+repo_url = "https://github.com/KyTrap29/DreVel"

@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from agent_suite.agents.review_analyst import ReviewAnalystAgent
-from agent_suite.contracts import ReviewAnalysisReport, ReviewItem
-from agent_suite.core.llm_router import LLMResult, LLMRouter
+from drevel.agents.review_analyst import ReviewAnalystAgent
+from drevel.contracts import ReviewAnalysisReport, ReviewItem
+from drevel.core.llm_router import LLMResult, LLMRouter
 
 
 @pytest.mark.asyncio

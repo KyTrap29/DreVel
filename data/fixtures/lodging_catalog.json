@@ -1,0 +1,301 @@
+{
+  "Rome": [
+    {
+      "hotel_name": "B&B Hotel Roma Trastevere (referenčný odhad)",
+      "price_per_night_per_room_eur": "78.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/it/rome.html"
+    },
+    {
+      "hotel_name": "Hotel Nord Nuova Roma (referenčný odhad)",
+      "price_per_night_per_room_eur": "98.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/it/rome.html"
+    },
+    {
+      "hotel_name": "iQ Hotel Roma (referenčný odhad)",
+      "price_per_night_per_room_eur": "124.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/it/rome.html"
+    }
+  ],
+  "Vienna": [
+    {
+      "hotel_name": "Ibis Wien Hauptbahnhof (referenčný odhad)",
+      "price_per_night_per_room_eur": "86.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/at/vienna.html"
+    },
+    {
+      "hotel_name": "Motel One Wien-Staatsoper (referenčný odhad)",
+      "price_per_night_per_room_eur": "104.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/at/vienna.html"
+    },
+    {
+      "hotel_name": "NH Wien Belvedere (referenčný odhad)",
+      "price_per_night_per_room_eur": "128.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/at/vienna.html"
+    }
+  ],
+  "Lisbon": [
+    {
+      "hotel_name": "Hotel Roma Lisboa (referenčný odhad)",
+      "price_per_night_per_room_eur": "82.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/pt/lisbon.html"
+    },
+    {
+      "hotel_name": "HF Fénix Lisboa (referenčný odhad)",
+      "price_per_night_per_room_eur": "102.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/pt/lisbon.html"
+    },
+    {
+      "hotel_name": "Turim Av. Liberdade Hotel (referenčný odhad)",
+      "price_per_night_per_room_eur": "126.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/pt/lisbon.html"
+    }
+  ],
+  "Paris": [
+    {
+      "hotel_name": "Ibis Budget Paris La Villette (referenčný odhad)",
+      "price_per_night_per_room_eur": "92.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/fr/paris.html"
+    },
+    {
+      "hotel_name": "Hotel Ekta Champs Elysées (referenčný odhad)",
+      "price_per_night_per_room_eur": "122.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/fr/paris.html"
+    },
+    {
+      "hotel_name": "Citadines Bastille Marais Paris (referenčný odhad)",
+      "price_per_night_per_room_eur": "148.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/fr/paris.html"
+    }
+  ],
+  "Prague": [
+    {
+      "hotel_name": "Hotel Prague Star (referenčný odhad)",
+      "price_per_night_per_room_eur": "68.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/cz/prague.html"
+    },
+    {
+      "hotel_name": "Motel One Prague-Florentinum (referenčný odhad)",
+      "price_per_night_per_room_eur": "88.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/cz/prague.html"
+    },
+    {
+      "hotel_name": "NYX Hotel Prague (referenčný odhad)",
+      "price_per_night_per_room_eur": "114.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/cz/prague.html"
+    }
+  ],
+  "Barcelona": [
+    {
+      "hotel_name": "Hotel Acta Ink606 (referenčný odhad)",
+      "price_per_night_per_room_eur": "94.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/es/barcelona.html"
+    },
+    {
+      "hotel_name": "Motel One Barcelona-Ciutadella (referenčný odhad)",
+      "price_per_night_per_room_eur": "116.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/es/barcelona.html"
+    },
+    {
+      "hotel_name": "Catalonia Plaza Catalunya (referenčný odhad)",
+      "price_per_night_per_room_eur": "142.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/es/barcelona.html"
+    }
+  ],
+  "Milan": [
+    {
+      "hotel_name": "B&B Hotel Milano Central (referenčný odhad)",
+      "price_per_night_per_room_eur": "80.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/it/milan.html"
+    },
+    {
+      "hotel_name": "NYX Hotel Milan (referenčný odhad)",
+      "price_per_night_per_room_eur": "108.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/it/milan.html"
+    },
+    {
+      "hotel_name": "Hotel Glam Milano (referenčný odhad)",
+      "price_per_night_per_room_eur": "134.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/it/milan.html"
+    }
+  ],
+  "London": [
+    {
+      "hotel_name": "Premier Inn London City (referenčný odhad)",
+      "price_per_night_per_room_eur": "110.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/gb/london.html"
+    },
+    {
+      "hotel_name": "Point A Hotel London Shoreditch (referenčný odhad)",
+      "price_per_night_per_room_eur": "128.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/gb/london.html"
+    },
+    {
+      "hotel_name": "CitizenM Tower of London (referenčný odhad)",
+      "price_per_night_per_room_eur": "162.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/gb/london.html"
+    }
+  ],
+  "Berlin": [
+    {
+      "hotel_name": "Meininger Berlin Hauptbahnhof (referenčný odhad)",
+      "price_per_night_per_room_eur": "72.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/de/berlin.html"
+    },
+    {
+      "hotel_name": "Motel One Berlin-Alexanderplatz (referenčný odhad)",
+      "price_per_night_per_room_eur": "92.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/de/berlin.html"
+    },
+    {
+      "hotel_name": "NH Collection Berlin Mitte (referenčný odhad)",
+      "price_per_night_per_room_eur": "118.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/de/berlin.html"
+    }
+  ],
+  "Athens": [
+    {
+      "hotel_name": "Attalos Hotel Athens (referenčný odhad)",
+      "price_per_night_per_room_eur": "64.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/gr/athens.html"
+    },
+    {
+      "hotel_name": "Plaka Hotel Athens (referenčný odhad)",
+      "price_per_night_per_room_eur": "86.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/gr/athens.html"
+    },
+    {
+      "hotel_name": "Electra Metropolis Athens (referenčný odhad)",
+      "price_per_night_per_room_eur": "124.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/gr/athens.html"
+    }
+  ],
+  "Budapest": [
+    {
+      "hotel_name": "Ibis Budapest Centrum (referenčný odhad)",
+      "price_per_night_per_room_eur": "66.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/hu/budapest.html"
+    },
+    {
+      "hotel_name": "D8 Hotel Budapest (referenčný odhad)",
+      "price_per_night_per_room_eur": "84.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/hu/budapest.html"
+    },
+    {
+      "hotel_name": "Roombach Hotel Budapest Center (referenčný odhad)",
+      "price_per_night_per_room_eur": "106.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/hu/budapest.html"
+    }
+  ],
+  "Krakow": [
+    {
+      "hotel_name": "Ibis Krakow Centrum (referenčný odhad)",
+      "price_per_night_per_room_eur": "62.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/pl/krakow.html"
+    },
+    {
+      "hotel_name": "PURO Kraków Stare Miasto (referenčný odhad)",
+      "price_per_night_per_room_eur": "88.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/pl/krakow.html"
+    },
+    {
+      "hotel_name": "Hotel Stary Kraków (referenčný odhad)",
+      "price_per_night_per_room_eur": "116.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/pl/krakow.html"
+    }
+  ],
+  "Bratislava": [
+    {
+      "hotel_name": "Ibis Bratislava Centrum (referenčný odhad)",
+      "price_per_night_per_room_eur": "74.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/sk/bratislava.html"
+    },
+    {
+      "hotel_name": "LOFT Hotel Bratislava (referenčný odhad)",
+      "price_per_night_per_room_eur": "96.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/sk/bratislava.html"
+    },
+    {
+      "hotel_name": "Radisson Blu Carlton Bratislava (referenčný odhad)",
+      "price_per_night_per_room_eur": "124.00",
+      "max_guests_per_room": 2,
+      "provider": "Booking.com",
+      "source_url": "https://www.booking.com/city/sk/bratislava.html"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "KSC->FCO": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "118.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "BUD->CIA": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "58.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "BUD->FCO": {
+    "provider": "Wizz Air",
+    "amount_eur_per_person": "66.00",
+    "source_url": "https://wizzair.com/"
+  },
+  "KRK->CIA": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "64.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "BTS->CIA": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "62.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "VIE->FCO": {
+    "provider": "Austrian Airlines",
+    "amount_eur_per_person": "138.00",
+    "source_url": "https://www.austrian.com/"
+  },
+  "VIE->LIS": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "124.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "BUD->LIS": {
+    "provider": "Wizz Air",
+    "amount_eur_per_person": "112.00",
+    "source_url": "https://wizzair.com/"
+  },
+  "KRK->BVA": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "78.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "VIE->CDG": {
+    "provider": "Austrian Airlines",
+    "amount_eur_per_person": "148.00",
+    "source_url": "https://www.austrian.com/"
+  },
+  "BTS->STN": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "54.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "KSC->STN": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "68.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "KRK->BCN": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "98.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "BUD->BCN": {
+    "provider": "Wizz Air",
+    "amount_eur_per_person": "92.00",
+    "source_url": "https://wizzair.com/"
+  },
+  "VIE->BGY": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "52.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "KSC->PRG": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "74.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "VIE->BER": {
+    "provider": "Ryanair",
+    "amount_eur_per_person": "72.00",
+    "source_url": "https://www.ryanair.com/"
+  },
+  "BUD->ATH": {
+    "provider": "Wizz Air",
+    "amount_eur_per_person": "88.00",
+    "source_url": "https://wizzair.com/"
+  }
+}

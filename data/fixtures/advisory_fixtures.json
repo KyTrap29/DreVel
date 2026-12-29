@@ -1,0 +1,22 @@
+{
+  "Vienna": {
+    "level": "low",
+    "summary": "Štandardná úroveň bezpečnosti (offline fixtúra)."
+  },
+  "Rome": {
+    "level": "low",
+    "summary": "Štandardná úroveň bezpečnosti; zvýšená pozornosť na vreckárov v MHD (offline fixtúra)."
+  },
+  "Lisbon": {
+    "level": "low",
+    "summary": "Štandardná úroveň bezpečnosti (offline fixtúra)."
+  },
+  "Prague": {
+    "level": "low",
+    "summary": "Štandardná úroveň bezpečnosti (offline fixtúra)."
+  },
+  "Paris": {
+    "level": "moderate",
+    "summary": "Mierne zvýšená opatrnosť v turistických zónach (offline fixtúra)."
+  }
+}

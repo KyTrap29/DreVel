@@ -3,9 +3,11 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-suite"
-version = "0.0.0"
-description = "travel-privacy-agents multi-agent system"
+name = "drevel"
+version = "1.0.0"
+description = "DreVel (Dream traVel) — Privacy-first multi-agent travel planner & cross-site review analyst"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29,<1",
@@ -24,6 +26,19 @@ web = [
     "fastapi>=0.110",
     "uvicorn>=0.27",
 ]
+gcal = [
+    "google-api-python-client>=2.100",
+    "google-auth-oauthlib>=1.2",
+    "google-auth-httplib2>=0.2",
+]
+
+[project.scripts]
+drevel = "drevel.bootstrap:main"
+travel-privacy-agents = "drevel.bootstrap:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

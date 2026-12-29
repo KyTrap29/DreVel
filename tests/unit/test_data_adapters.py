@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from agent_suite.contracts.enums import PriorityLevel, TransportMode
-from agent_suite.data import (
+from drevel.contracts.enums import PriorityLevel, TransportMode
+from drevel.data import (
     CalDavCalendarStorage,
     FixtureCalendarStorage,
     GoogleCalendarStorage,

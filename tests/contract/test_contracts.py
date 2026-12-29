@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from agent_suite.contracts import (
+from drevel.contracts import (
     ApprovalRequest,
     BudgetEvaluation,
     CalendarWriteRequest,

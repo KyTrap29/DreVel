@@ -1,0 +1,16 @@
+[
+  {
+    "source": "Booking",
+    "text": "Great restaurant in Bratislava, separate shower, very clean.",
+    "review_date": "2026-11-01",
+    "season": "autumn",
+    "rating_raw": 9.0
+  },
+  {
+    "source": "Google",
+    "text": "Noisy street at night, but good breakfast.",
+    "review_date": "2026-09-12",
+    "season": "summer",
+    "rating_raw": 6.5
+  }
+]

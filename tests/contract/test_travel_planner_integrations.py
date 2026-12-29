@@ -2,11 +2,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pytest
 
-from agent_suite.agents.calendar_guardian.agent import CalendarGuardianAgent
-from agent_suite.agents.calendar_guardian.approval_store import ApprovalStore
-from agent_suite.agents.travel_planner.planner import TravelPlannerAgent
-from agent_suite.contracts.calendar import InternalCalendarEvent
-from agent_suite.contracts.enums import PriorityLevel
+from drevel.agents.calendar_guardian.agent import CalendarGuardianAgent
+from drevel.agents.calendar_guardian.approval_store import ApprovalStore
+from drevel.agents.travel_planner.planner import TravelPlannerAgent
+from drevel.contracts.calendar import InternalCalendarEvent
+from drevel.contracts.enums import PriorityLevel
 
 
 class InMemoryCalendarStorage:

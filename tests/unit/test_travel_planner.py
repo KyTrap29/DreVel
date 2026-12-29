@@ -3,10 +3,10 @@ from decimal import Decimal
 from types import SimpleNamespace
 import pytest
 
-from agent_suite.agents.travel_planner.planner import TravelPlannerAgent
-from agent_suite.contracts.calendar import ApprovalRequest, PrivacyFreeBusyResponse
-from agent_suite.contracts.enums import DealbreakerCategory, PriorityLevel, PartyMode
-from agent_suite.contracts.reviews import DealbreakerFlag, ReviewAnalysisReport, ReviewItem
+from drevel.agents.travel_planner.planner import TravelPlannerAgent
+from drevel.contracts.calendar import ApprovalRequest, PrivacyFreeBusyResponse
+from drevel.contracts.enums import DealbreakerCategory, PriorityLevel, PartyMode
+from drevel.contracts.reviews import DealbreakerFlag, ReviewAnalysisReport, ReviewItem
 
 
 @pytest.mark.asyncio
@@ -181,4 +181,3 @@ async def test_degraded_data_flag_when_connectors_missing() -> None:
     assert out.degraded_data is True
     assert out.estimated_feeder_eta_minutes == 90
     assert len(out.warnings) >= 2
-

@@ -5,15 +5,15 @@ from pathlib import Path
 
 import pytest
 
-from agent_suite.agents.calendar_guardian import (
+from drevel.agents.calendar_guardian import (
     ApprovalAlreadyUsedError,
     ApprovalExpiredError,
     ApprovalInvalidTokenError,
     ApprovalStore,
     CalendarGuardianAgent,
 )
-from agent_suite.contracts import CalendarWriteRequest, PriorityLevel
-from agent_suite.contracts.calendar import InternalCalendarEvent
+from drevel.contracts import CalendarWriteRequest, PriorityLevel
+from drevel.contracts.calendar import InternalCalendarEvent
 
 
 class FakeCalendarStorage:

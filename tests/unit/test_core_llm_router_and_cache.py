@@ -7,13 +7,13 @@ from pathlib import Path
 import httpx
 import pytest
 
-from agent_suite.contracts import (
+from drevel.contracts import (
     LegCost,
     PrivacyFreeBusyResponse,
     ReviewAnalysisReport,
 )
-from agent_suite.core.cache import SQLiteTTLCache
-from agent_suite.core.llm_router import LLMRouter, LLMRouterConfig, LLMRouterError
+from drevel.core.cache import SQLiteTTLCache
+from drevel.core.llm_router import LLMRouter, LLMRouterConfig, LLMRouterError
 
 
 @pytest.mark.asyncio

@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import pytest
 from rich.console import Console
 
-from agent_suite.contracts import (
+from drevel.contracts import (
     ApprovalRequest,
     BudgetEvaluation,
     DealbreakerCategory,
@@ -25,15 +25,15 @@ from agent_suite.contracts import (
     ReviewAnalysisReport,
     TransportMode,
 )
-from agent_suite.interfaces.tui import export_checkpoint_snapshot, run_tui
-from agent_suite.interfaces.tui.renderer import (
+from drevel.interfaces.tui import export_checkpoint_snapshot, run_tui
+from drevel.interfaces.tui.renderer import (
     render_approval_request,
     render_budget,
     render_review_report,
     render_turn_result,
 )
-from agent_suite.interfaces.web import create_web_app
-from agent_suite.orchestrator import OrchestratorTurnResult
+from drevel.interfaces.web import create_web_app
+from drevel.orchestrator import OrchestratorTurnResult
 
 
 class FakeOrchestrator:
@@ -51,7 +51,7 @@ class FakeOrchestrator:
         self.approvals: list[tuple[str, str, bool]] = []
         self._sent_approval = False
 
-    def handle_message(
+    async def handle_message(
         self,
         thread_id: str,
         message: str,
@@ -132,7 +132,7 @@ class FakeOrchestrator:
             warnings=warnings,
         )
 
-    def resume_approval(
+    async def resume_approval(
         self, thread_id: str, approval_id: str, approved: bool
     ) -> OrchestratorTurnResult:
         self.approvals.append((thread_id, approval_id, approved))
@@ -145,7 +145,7 @@ class FakeOrchestrator:
 
 @dataclass
 class FakeReviewAnalyst:
-    def analyze(self, target_name: str, reviews: list[dict]) -> ReviewAnalysisReport:
+    async def analyze(self, target_name: str, reviews: list[dict]) -> ReviewAnalysisReport:
         return ReviewAnalysisReport(
             target_name=target_name,
             pros=[f"počet recenzií: {len(reviews)}"],
@@ -223,7 +223,7 @@ def test_renderer_outputs_budget_report_approval_and_free_busy() -> None:
     render_approval_request(console, req)
 
     orch = FakeOrchestrator(Path("unused.sqlite"), with_approval=False, with_rich_payloads=True)
-    turn = orch.handle_message("t1", "test")
+    turn = asyncio.run(orch.handle_message("t1", "test"))
     render_turn_result(console, turn)
 
     text = console.export_text()
@@ -385,10 +385,13 @@ def test_create_web_app_routes_with_fake_fastapi(
     monkeypatch.setitem(sys.modules, "pydantic", fake_pydantic_mod)
 
     app = create_web_app(orch, review_analyst=analyst)  # type: ignore[arg-type]
-    assert app.title == "travel-privacy-agents (Local UI)"
+    assert app.title == "DreVel — Dream traVel (Local UI)"
 
     html = routes[("GET", "/")]()  # type: ignore[misc]
-    assert "htmx.org" in html
+    assert "/api/turn" in html
+    assert "/api/approval" in html
+    assert "/api/reviews/standalone" in html
+    assert "unpkg.com" not in html
 
     def _resolve_payload(fn, fallback_cls):
         ann = getattr(fn, "__annotations__", {}).get("payload")
@@ -407,17 +410,17 @@ def test_create_web_app_routes_with_fake_fastapi(
 
     turn_fn = routes[("POST", "/api/turn")]
     TurnPayload = _resolve_payload(turn_fn, _TurnPayload)
-    turn_resp = turn_fn(TurnPayload(thread_id="w-1", message="Ahoj", eta_minutes=45))  # type: ignore[misc]
+    turn_resp = asyncio.run(turn_fn(TurnPayload(thread_id="w-1", message="Ahoj", eta_minutes=45)))  # type: ignore[misc]
     assert turn_resp["status"] == "completed"
     assert orch.calls[-1] == ("w-1", "Ahoj", 45)
 
     approval_fn = routes[("POST", "/api/approval")]
     ApprovalPayload = _resolve_payload(approval_fn, _ApprovalPayload)
-    appr_resp = approval_fn(ApprovalPayload(thread_id="w-1", approval_id="act-1", approved=True))  # type: ignore[misc]
+    appr_resp = asyncio.run(approval_fn(ApprovalPayload(thread_id="w-1", approval_id="act-1", approved=True)))  # type: ignore[misc]
     assert appr_resp["status"] == "completed"
     assert orch.approvals[-1] == ("w-1", "act-1", True)
 
     reviews_fn = routes[("POST", "/api/reviews/standalone")]
     ReviewsPayload = _resolve_payload(reviews_fn, _ReviewsPayload)
-    rev_resp = reviews_fn(ReviewsPayload(target_name="Penzión", reviews=[{"text": "Super"}]))  # type: ignore[misc]
+    rev_resp = asyncio.run(reviews_fn(ReviewsPayload(target_name="Penzión", reviews=[{"text": "Super"}])))  # type: ignore[misc]
     assert rev_resp["target_name"] == "Penzión"

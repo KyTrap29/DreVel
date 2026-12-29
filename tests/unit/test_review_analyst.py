@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from agent_suite.agents.review_analyst import ReviewAnalystAgent
-from agent_suite.contracts import ReviewItem
-from agent_suite.core.llm_router import LLMResult, LLMRouter
+from drevel.agents.review_analyst import ReviewAnalystAgent
+from drevel.contracts import ReviewItem
+from drevel.core.llm_router import LLMResult, LLMRouter
 
 
 def _make_router_fallback() -> LLMRouter:
@@ -211,4 +211,3 @@ async def test_duplicate_keywords_in_single_review_are_deduplicated() -> None:
     assert report.has_hard_fail is True
     assert len(report.dealbreakers) == 1
     assert report.dealbreakers[0].category == "bedbugs"
-

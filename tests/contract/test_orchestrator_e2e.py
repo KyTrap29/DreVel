@@ -5,17 +5,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import pytest
 
-from agent_suite.agents.calendar_guardian.agent import CalendarGuardianAgent
-from agent_suite.agents.calendar_guardian.approval_store import (
+from drevel.agents.calendar_guardian.agent import CalendarGuardianAgent
+from drevel.agents.calendar_guardian.approval_store import (
     ApprovalAlreadyUsedError,
     ApprovalStore,
 )
-from agent_suite.agents.review_analyst.agent import ReviewAnalystAgent
-from agent_suite.agents.travel_planner.planner import TravelPlannerAgent
-from agent_suite.contracts.calendar import CalendarWriteRequest, InternalCalendarEvent
-from agent_suite.contracts.enums import DealbreakerCategory, PriorityLevel
-from agent_suite.contracts.reviews import DealbreakerFlag, ReviewAnalysisReport, ReviewItem
-from agent_suite.orchestrator import SuiteOrchestrator
+from drevel.agents.review_analyst.agent import ReviewAnalystAgent
+from drevel.agents.travel_planner.planner import TravelPlannerAgent
+from drevel.contracts.calendar import CalendarWriteRequest, InternalCalendarEvent
+from drevel.contracts.enums import DealbreakerCategory, PriorityLevel
+from drevel.contracts.reviews import DealbreakerFlag, ReviewAnalysisReport, ReviewItem
+from drevel.orchestrator import SuiteOrchestrator
 
 FIXTURES_DIR = Path(__file__).resolve().parents[1] / "fixtures"
 
@@ -44,24 +44,24 @@ class StubLLMRouter:
         )
 
     async def generate(
-    	self,
-    	prompt: str,
-    	*,
-    	schema: type | None = None,
-    	allow_fallback: bool = True,
-    	fallback_factory=None,
-    	**kwargs,
+        self,
+        prompt: str,
+        *,
+        schema: type | None = None,
+        allow_fallback: bool = True,
+        fallback_factory=None,
+        **kwargs,
     ):
-    	if fallback_factory is not None:
-        	return _RouterResult(fallback_factory())
-    	payload = {
-        	"pros": ["dobrá poloha"],
-        	"cons": ["slabšie raňajky"],
-        	"dealbreakers": [],
-    	}
-    	if schema is not None and hasattr(schema, "model_validate"):
-        	return _RouterResult(schema.model_validate(payload))
-    	return _RouterResult(json.dumps(payload))
+        if fallback_factory is not None:
+            return _RouterResult(fallback_factory())
+        payload = {
+            "pros": ["dobrá poloha"],
+            "cons": ["slabšie raňajky"],
+            "dealbreakers": [],
+        }
+        if schema is not None and hasattr(schema, "model_validate"):
+            return _RouterResult(schema.model_validate(payload))
+        return _RouterResult(json.dumps(payload))
 
 
 class StubCalendarStorage:
@@ -104,7 +104,7 @@ def _make_orchestrator(
 
 
 @pytest.mark.asyncio
-async def test_e2e_dealbreaker_blocks_before_calendar(tmp_path: Path, monkeypatch):
+async def test_e2e_dealbreaker_warns_without_blocking_calendar(tmp_path: Path, monkeypatch):
     cal_fixture_path = FIXTURES_DIR / "calendar_fixtures.json"
     assert cal_fixture_path.exists()
 
@@ -144,10 +144,12 @@ async def test_e2e_dealbreaker_blocks_before_calendar(tmp_path: Path, monkeypatc
         reviews=[{"source": "test", "rating_raw": 1.0, "text": "ploštice na izbe"}],
     )
 
-    assert result.status == "blocked_dealbreaker"
-    assert result.approval_request is None
+    # Dealbreaker nezablokuje kalendár – len jasne upozorní a používateľ sa rozhodne sám.
+    assert result.status == "completed"
+    assert result.free_busy is not None
     assert result.review_report is not None
     assert result.review_report.has_hard_fail is True
+    assert any("DEALBREAKER_WARNING" in w for w in result.warnings)
 
 
 @pytest.mark.asyncio
@@ -302,9 +304,10 @@ async def test_e2e_real_review_analyst_heuristics_and_multiturn_state(tmp_path: 
             }
         ],
     )
-    assert blocked.status == "blocked_dealbreaker"
+    assert blocked.status == "completed"
     assert blocked.review_report is not None
     assert blocked.review_report.has_hard_fail is True
+    assert any("DEALBREAKER_WARNING" in w for w in blocked.warnings)
 
     # 2. Viackolový dialóg na inom vlákne si udrží travel_state v lokálnom SQLite checkpointe
     turn1 = await orch.handle_message(
@@ -321,4 +324,3 @@ async def test_e2e_real_review_analyst_heuristics_and_multiturn_state(tmp_path: 
     saved_state = orch.store.load("thread-multiturn")
     assert saved_state is not None
     assert "filters" in saved_state.get("travel_state", {})
-

@@ -1,0 +1,19 @@
+# DreVel (Dream traVel) — Complete Runtime Requirements (Core + Web UI + Google Calendar)
+# Install with: pip install -r requirements.txt && pip install -e .
+# Or simply:    pip install -e ".[web,gcal]"
+
+# Core multi-agent engine & TUI
+httpx>=0.29,<1
+langgraph>=1.3,<2
+prompt-toolkit>=3.0,<4
+pydantic>=2.10,<3
+rich>=15.0,<16
+
+# Local Web UI
+fastapi>=0.110
+uvicorn>=0.27
+
+# Google Calendar OAuth integration (optional, falls back to local .ics if unused)
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2

@@ -16,14 +16,28 @@ data/*.sqlite
 data/*.sqlite-wal
 data/*.sqlite-shm
 data/*.sqlite-journal
+data/runtime/*.sqlite
+data/runtime/*.sqlite-wal
+data/runtime/*.sqlite-shm
+data/runtime/*.sqlite-journal
 *.manifest.json
 backups/
 snapshots/
 
+# Google OAuth credentials & tokens (NEVER commit)
+data/runtime/google_credentials.json
+data/runtime/google_token.json
+data/runtime/*credentials*.json
+data/runtime/*token*.json
+
 # Local calendar files & secrets
 *.ics
+!data/fixtures/*.ics
+!tests/fixtures/*.ics
 .env
 .env.*
+!.env.example
+config/user.toml
 
 # Windows
 Thumbs.db

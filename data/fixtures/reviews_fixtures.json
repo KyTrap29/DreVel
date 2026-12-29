@@ -1,0 +1,16 @@
+[
+  {
+    "source": "Booking",
+    "text": "Clean room, great restaurant nearby, quiet location.",
+    "review_date": "2026-11-15",
+    "season": "autumn",
+    "rating_raw": 8.8
+  },
+  {
+    "source": "Google",
+    "text": "Friendly staff, convenient public transport, good value for money.",
+    "review_date": "2026-10-02",
+    "season": "autumn",
+    "rating_raw": 8.1
+  }
+]
