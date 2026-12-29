@@ -322,7 +322,12 @@ async def run_doctor_command(
             "config": state,
             "checks": [r.model_dump(mode="json") for r in results],
         }
-        con.print(json.dumps(payload, indent=2, ensure_ascii=False))
+        con.print(
+            json.dumps(payload, indent=2, ensure_ascii=False),
+            markup=False,
+            highlight=False,
+            soft_wrap=True,
+        )
         return results
 
     table = Table(title="DreVel doctor", show_header=True)

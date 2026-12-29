@@ -1,3 +1,10 @@
+from drevel.data.protocols import (
+    AdvisoryConnector,
+    CacheProtocol,
+    CalendarStorage,
+    RoutingConnector,
+    WritableCalendarStorage,
+)
 from drevel.data.advisory import OfflineAdvisoryConnector
 from drevel.data.airports import AirportIndex, AirportRecord
 from drevel.data.calendar_store import (
@@ -16,13 +23,6 @@ from drevel.data.product_reviews import (
     ProductReviewSearchConnector,
     ProductReviewSearchResult,
     ProductSourceLink,
-)
-from drevel.data.protocols import (
-    AdvisoryConnector,
-    CacheProtocol,
-    CalendarStorage,
-    RoutingConnector,
-    WritableCalendarStorage,
 )
 from drevel.data.reviews_fixtures import load_review_fixtures
 from drevel.data.routing import LegEstimateResult, OfflineRoutingConnector

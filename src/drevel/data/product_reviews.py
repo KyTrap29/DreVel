@@ -7,17 +7,18 @@ import logging
 import os
 import re
 import socket
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 from urllib.parse import unquote, urljoin, urlparse
 
 import httpx
 from pydantic import BaseModel, Field
 
-from drevel.agents.review_analyst.agent import ReviewAnalystAgent
-from drevel.agents.review_analyst.heuristics import detect_dealbreakers
 from drevel.contracts.reviews import ReviewAnalysisReport, ReviewItem
 from drevel.core.user_paths import redact_secrets_in_text
 from drevel.data.protocols import CacheProtocol
+
+if TYPE_CHECKING:
+    from drevel.agents.review_analyst.agent import ReviewAnalystAgent
 
 logger = logging.getLogger(__name__)
 
@@ -447,6 +448,8 @@ class ProductReviewSearchConnector:
                 ReviewItem(source="Gemini Google Search", text=t)
                 for t in (excerpts + cons)
             ]
+            from drevel.agents.review_analyst.heuristics import detect_dealbreakers
+
             dealbreakers = detect_dealbreakers(synthetic_items)
             attributions = ["Grounded with Google Search"]
             if sources:

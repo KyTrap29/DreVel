@@ -13,7 +13,6 @@ from urllib.parse import quote_plus
 
 import httpx
 
-from drevel.agents.review_analyst.heuristics import detect_dealbreakers
 from drevel.contracts.enums import TransportMode
 from drevel.contracts.reviews import ReviewItem
 from drevel.contracts.travel import LegCost, PartyConfig, SourceCitation
@@ -1012,6 +1011,8 @@ class CompositeTravelSearchConnector:
                     )
                 elif self._reviews_path is not None and self._reviews_path.exists():
                     option_reviews = load_review_fixtures(self._reviews_path)
+
+                from drevel.agents.review_analyst.heuristics import detect_dealbreakers
 
                 db_flags = detect_dealbreakers(option_reviews)
                 has_db = len(db_flags) > 0
