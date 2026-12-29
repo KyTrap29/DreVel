@@ -365,20 +365,36 @@ class ProductReviewSearchConnector:
         if not api_key:
             return None, []
 
-        lang_label = "slovenčine" if language == "sk" else "English"
-        prompt = (
-            f"Vyhľadaj nezávislé recenzie a skúsenosti používateľov naprieč viacerými stránkami "
-            f"(recenzné weby, e-shopy, fóra ako Reddit/Heureka/RTINGS a pod.) pre produkt: {product_name}.\n"
-            f"Odpovedz v jazyku: {lang_label}.\n"
-            "Vráť platný JSON objekt (bez komentárov navyše) s týmito kľúčmi:\n"
-            "{\n"
-            '  "pros": ["krátke konkrétne plusy bez skórovania"],\n'
-            '  "cons": ["krátke konkrétne mínusy bez skórovania"],\n'
-            '  "dealbreaker_excerpts": ["iba vážne bezpečnostné/hygienické/závažné chyby ak existujú, inak []"],\n'
-            '  "freshness_note": "krátka poznámka k aktuálnosti recenzií",\n'
-            '  "seasonality_note": null\n'
-            "}"
-        )
+        lang = "en" if str(language).strip().lower().startswith("en") else "sk"
+        if lang == "en":
+            prompt = (
+                f"Search independent reviews and user experiences across multiple websites "
+                f"(review sites, shops, forums like Reddit/RTINGS/Trustpilot, etc.) for product: {product_name}.\n"
+                "Translate ALL findings into natural English regardless of the source website language.\n"
+                "Return ONLY a valid JSON object (no extra text) with these keys:\n"
+                "{\n"
+                '  "pros": ["concise concrete pros in English without scores"],\n'
+                '  "cons": ["concise concrete cons in English without scores"],\n'
+                '  "dealbreaker_excerpts": ["only serious safety/hygiene/severe defect excerpts in English, else []"],\n'
+                '  "freshness_note": "short note on review recency in English",\n'
+                '  "seasonality_note": null\n'
+                "}"
+            )
+        else:
+            prompt = (
+                f"Vyhľadaj nezávislé recenzie a skúsenosti používateľov naprieč viacerými stránkami "
+                f"(recenzné weby, e-shopy, fóra ako Reddit/Heureka/RTINGS a pod.) pre produkt: {product_name}.\n"
+                "VŠETKY zistenia, plusy, mínusy, dealbreakery aj poznámky povinne prelož do prirodzenej slovenčiny "
+                "(aj keď boli pôvodné recenzie po anglicky alebo v inom jazyku).\n"
+                "Vráť iba platný JSON objekt (bez komentárov navyše) s týmito kľúčmi:\n"
+                "{\n"
+                '  "pros": ["krátke konkrétne plusy v slovenčine bez skórovania"],\n'
+                '  "cons": ["krátke konkrétne mínusy v slovenčine bez skórovania"],\n'
+                '  "dealbreaker_excerpts": ["iba vážne bezpečnostné/hygienické/závažné chyby v slovenčine ak existujú, inak []"],\n'
+                '  "freshness_note": "krátka poznámka k aktuálnosti recenzií v slovenčine",\n'
+                '  "seasonality_note": null\n'
+                "}"
+            )
         model_id = self._gemini_model.strip().removeprefix("models/")
         if "gemini" not in model_id.lower():
             model_id = "gemini-flash-latest"
@@ -433,6 +449,7 @@ class ProductReviewSearchConnector:
                     report = await self._review_analyst.analyze(
                         product_name,
                         [ReviewItem(source="Gemini Google Search", text=raw_text)],
+                        language=lang,
                     )
                     return report, sources
                 return None, sources
@@ -453,7 +470,11 @@ class ProductReviewSearchConnector:
             dealbreakers = detect_dealbreakers(synthetic_items)
             attributions = ["Grounded with Google Search"]
             if sources:
-                attributions.append(f"{len(sources)} overených webových zdrojov")
+                attributions.append(
+                    f"{len(sources)} verified web sources"
+                    if lang == "en"
+                    else f"{len(sources)} overených webových zdrojov"
+                )
 
             report = ReviewAnalysisReport(
                 target_name=product_name,
@@ -461,7 +482,12 @@ class ProductReviewSearchConnector:
                 cons=cons,
                 dealbreakers=dealbreakers,
                 has_hard_fail=len(dealbreakers) > 0,
-                freshness_note=parsed.get("freshness_note") or "Zhrnuté z aktuálnych webových recenzií.",
+                freshness_note=parsed.get("freshness_note")
+                or (
+                    "Summarized from recent web reviews."
+                    if lang == "en"
+                    else "Zhrnuté z aktuálnych webových recenzií."
+                ),
                 seasonality_note=parsed.get("seasonality_note"),
                 attributions=attributions,
             )
@@ -621,7 +647,11 @@ class ProductReviewSearchConnector:
                 if src.url not in seen:
                     seen.add(src.url)
                     all_sources.append(src)
-            report = await self._review_analyst.analyze(product_name, combined_items)
+            report = await self._review_analyst.analyze(
+                product_name,
+                combined_items,
+                language=language,
+            )
             res = ProductReviewSearchResult(
                 product_name=product_name,
                 input_url=input_url,
@@ -636,7 +666,11 @@ class ProductReviewSearchConnector:
 
         # 3. Manuálne alebo extrahované recenzie zo stránky
         if combined_items:
-            report = await self._review_analyst.analyze(product_name, combined_items)
+            report = await self._review_analyst.analyze(
+                product_name,
+                combined_items,
+                language=language,
+            )
             return ProductReviewSearchResult(
                 product_name=product_name,
                 input_url=input_url,
@@ -647,10 +681,16 @@ class ProductReviewSearchConnector:
             )
 
         warnings.append(
-            "Automatické vyhľadanie recenzií nenašlo výsledky (nastav GEMINI_API_KEY alebo "
+            "Automatic review search returned no results (set GEMINI_API_KEY or SERPAPI_API_KEY in Settings, or paste review text manually)."
+            if str(language).strip().lower().startswith("en")
+            else "Automatické vyhľadanie recenzií nenašlo výsledky (nastav GEMINI_API_KEY alebo "
             "SERPAPI_API_KEY v Nastaveniach, alebo vlož text recenzií ručne)."
         )
-        empty_report = await self._review_analyst.analyze(product_name, [])
+        empty_report = await self._review_analyst.analyze(
+            product_name,
+            [],
+            language=language,
+        )
         return ProductReviewSearchResult(
             product_name=product_name,
             input_url=input_url,

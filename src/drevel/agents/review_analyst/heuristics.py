@@ -244,6 +244,7 @@ def build_freshness_note(
     reviews: list[ReviewItem],
     *,
     reference_date: date | None = None,
+    language: str = "sk",
 ) -> str | None:
     """Vráti stručnú poznámku o čerstvosti recenzií (alebo None, ak chýbajú dátumy)."""
     dated = [r.review_date for r in reviews if r.review_date is not None]
@@ -256,6 +257,17 @@ def build_freshness_note(
     oldest = min(dated)
     ratio = recent_count / len(dated)
 
+    if language == "en":
+        if ratio >= 0.6:
+            return (
+                f"Most reviews ({recent_count}/{len(dated)}) are from the last 6 months "
+                f"(range {oldest.isoformat()} to {newest.isoformat()})."
+            )
+        return (
+            f"Older data: only {recent_count}/{len(dated)} reviews are from the last 6 months "
+            f"(range {oldest.isoformat()} to {newest.isoformat()})."
+        )
+
     if ratio >= 0.6:
         return (
             f"Väčšina recenzií ({recent_count}/{len(dated)}) je z posledných 6 mesiacov "
@@ -267,11 +279,17 @@ def build_freshness_note(
     )
 
 
-def build_seasonality_note(reviews: list[ReviewItem]) -> str | None:
+def build_seasonality_note(
+    reviews: list[ReviewItem],
+    *,
+    language: str = "sk",
+) -> str | None:
     """Vráti poznámku o sezónnosti, ak sú uvedené sezóny."""
     seasons = sorted({r.season.strip().lower() for r in reviews if r.season and r.season.strip()})
     if not seasons:
         return None
+    if language == "en":
+        return "Seasons mentioned in reviews: " + ", ".join(seasons) + "."
     return "Zachytené sezóny v recenziách: " + ", ".join(seasons) + "."
 
 

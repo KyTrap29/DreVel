@@ -295,3 +295,62 @@ async def test_product_review_search_gemini_grounding_and_serpapi_fallback(tmp_p
         api_resp = web.post("/api/reviews/search", json={"query_or_url": "Dyson V15 Detect", "language": "en"})
         assert api_resp.status_code == 200
         assert api_resp.json()["search_mode"] == "serpapi"
+
+
+@pytest.mark.asyncio
+async def test_review_analyst_translates_reviews_to_selected_language() -> None:
+    from drevel.contracts.reviews import ReviewItem
+
+    seen_prompts: list[str] = []
+
+    class _TranslatingRouter:
+        async def generate(self, prompt, schema=None, *, allow_fallback=True, fallback_factory=None, **kwargs):
+            seen_prompts.append(prompt)
+            assert schema is not None
+            if "natural English" in prompt:
+                return LLMResult(
+                    content="{}",
+                    model="gemini-test",
+                    used_fallback=False,
+                    parsed=schema(
+                        pros=["Clean room near the center"],
+                        cons=["Black mold in the bathroom"],
+                        translated_dealbreaker_excerpts=["Black mold found in the bathroom."],
+                        freshness_note="Recent reviews.",
+                    ),
+                )
+            return LLMResult(
+                content="{}",
+                model="gemini-test",
+                used_fallback=False,
+                parsed=schema(
+                    pros=["Čistá izba blízko centra"],
+                    cons=["Čierna pleseň v kúpeľni"],
+                    translated_dealbreaker_excerpts=["V kúpeľni bola čierna pleseň."],
+                    freshness_note="Aktuálne recenzie.",
+                ),
+            )
+
+    analyst = ReviewAnalystAgent(_TranslatingRouter())  # type: ignore[arg-type]
+
+    # EN review translated into Slovak when language="sk"
+    sk_report = await analyst.analyze(
+        "Hotel Roma",
+        [ReviewItem(source="Google", text="Clean room near center, but black mold in the bathroom.")],
+        language="sk",
+    )
+    assert "prelož" in seen_prompts[0].lower()
+    assert sk_report.pros == ["Čistá izba blízko centra"]
+    assert sk_report.has_hard_fail is True
+    assert sk_report.dealbreakers[0].evidence_excerpt == "V kúpeľni bola čierna pleseň."
+
+    # SK review translated into English when language="en"
+    en_report = await analyst.analyze(
+        "Hotel Roma",
+        [ReviewItem(source="Google", text="Čistá izba, ale v kúpeľni bola pleseň.")],
+        language="en",
+    )
+    assert "natural english" in seen_prompts[1].lower()
+    assert en_report.pros == ["Clean room near the center"]
+    assert en_report.has_hard_fail is True
+    assert en_report.dealbreakers[0].evidence_excerpt == "Black mold found in the bathroom."

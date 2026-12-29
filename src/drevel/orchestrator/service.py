@@ -127,6 +127,7 @@ class SuiteOrchestrator:
         reviews: list[dict[str, Any]] | None = None,
         subject_type: str = "accommodation",
         eta_minutes: int | None = None,
+        language: str = "sk",
     ) -> OrchestratorTurnResult:
         prior = self.store.load(thread_id) or {}
         # Prenášame výlučne konverzačný travel_state; per-turn výstupy sa resetujú.
@@ -138,6 +139,7 @@ class SuiteOrchestrator:
             "proposed_calendar_write": None,
             "reviews": reviews or [],
             "subject_type": subject_type,
+            "language": language,
             "eta_minutes": eta_minutes,
             "nights": None,
             "reply": "",

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import hmac
+import inspect
 import secrets
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -47,6 +48,7 @@ class TurnPayload(BaseModel):
     thread_id: str
     message: str
     eta_minutes: int | None = None
+    language: str = "sk"
 
 
 class ApprovalPayload(BaseModel):
@@ -74,6 +76,7 @@ class BookFreeWindowPayload(BaseModel):
 class StandaloneReviewsPayload(BaseModel):
     target_name: str
     reviews: list[dict[str, Any]]
+    language: str = "sk"
 
 
 class ProductReviewSearchPayload(BaseModel):
@@ -201,14 +204,32 @@ def create_web_app(
             .replace("__DREVEL_REPO_URL__", eff_cfg.ui.repo_url)
         )
 
+    def _accepts_kw(fn: Any, kw: str) -> bool:
+        try:
+            sig = inspect.signature(fn)
+        except (TypeError, ValueError):
+            return False
+        return kw in sig.parameters or any(
+            p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+        )
+
     @app.post("/api/turn")
     async def post_turn(payload: TurnPayload) -> dict[str, Any]:
         orch: SuiteOrchestrator = runtime["orchestrator"]
-        result: OrchestratorTurnResult = await orch.handle_message(
-            payload.thread_id,
-            payload.message,
-            eta_minutes=payload.eta_minutes,
-        )
+        lang = getattr(payload, "language", "sk") or "sk"
+        if _accepts_kw(orch.handle_message, "language"):
+            result: OrchestratorTurnResult = await orch.handle_message(
+                payload.thread_id,
+                payload.message,
+                eta_minutes=payload.eta_minutes,
+                language=lang,
+            )
+        else:
+            result = await orch.handle_message(
+                payload.thread_id,
+                payload.message,
+                eta_minutes=payload.eta_minutes,
+            )
         return result.model_dump(mode="json")
 
     @app.post("/api/reset")
@@ -327,7 +348,11 @@ def create_web_app(
             else ReviewItem.model_validate({"source": r.get("source") or "web", **r})
             for r in payload.reviews
         ]
-        report = await analyst.analyze(payload.target_name, items)
+        lang = getattr(payload, "language", "sk") or "sk"
+        if _accepts_kw(analyst.analyze, "language"):
+            report = await analyst.analyze(payload.target_name, items, language=lang)
+        else:
+            report = await analyst.analyze(payload.target_name, items)
         return report.model_dump(mode="json")
 
     @app.get("/api/settings")

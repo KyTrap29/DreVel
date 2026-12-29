@@ -23,6 +23,7 @@ class OrchestratorGraphState(TypedDict, total=False):
     proposed_calendar_write: dict[str, Any] | None
     reviews: list[dict[str, Any]]
     subject_type: str
+    language: str
     eta_minutes: int | None
     nights: int | None
 
@@ -167,8 +168,15 @@ def build_orchestrator_graph(
     async def review_node(state: OrchestratorGraphState) -> dict[str, Any]:
         warnings = list(state.get("warnings", []))
         reply = str(state.get("reply", ""))
+        lang = str(state.get("language") or "sk")
+        supports_lang = _accepts_kwarg(review_analyst.analyze, "language")
         raw_lodging_opts = list(state.get("lodging_options") or [])
         opts_reviews_map = dict(state.get("lodging_options_reviews") or {})
+
+        async def _run_analyze(name: str, items: list[ReviewItem]) -> ReviewAnalysisReport:
+            if supports_lang:
+                return await review_analyst.analyze(name, items, language=lang)
+            return await review_analyst.analyze(name, items)
 
         # 1. Ak máme zoznam až 3 možností ubytovania, vyhodnotíme recenzie pre každú z nich
         selected_report: ReviewAnalysisReport | None = None
@@ -181,7 +189,7 @@ def build_orchestrator_graph(
                 opt_raw_revs = opts_reviews_map.get(opt_id) or []
                 if opt_raw_revs:
                     items = [ReviewItem.model_validate(r) for r in opt_raw_revs]
-                    rep = await review_analyst.analyze(hotel_name, items)
+                    rep = await _run_analyze(hotel_name, items)
                     opt["review_report"] = rep.model_dump(mode="json")
                     opt["has_dealbreaker"] = bool(rep.has_hard_fail)
                 return opt
@@ -214,7 +222,7 @@ def build_orchestrator_graph(
         if selected_report is None and raw_reviews:
             items = [ReviewItem.model_validate(r) for r in raw_reviews]
             subject_type = state.get("subject_type", "accommodation")
-            selected_report = await review_analyst.analyze(subject_type, items)
+            selected_report = await _run_analyze(subject_type, items)
 
         if selected_report is None:
             return {"lodging_options": updated_opts} if updated_opts else {}

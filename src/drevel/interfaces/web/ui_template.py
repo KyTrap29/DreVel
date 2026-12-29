@@ -1091,6 +1091,7 @@ HTML_SHELL = r"""<!doctype html>
         const resp = await postJson("/api/turn", {
             thread_id: document.getElementById("thread_id").value.trim() || "default",
             message: msgText,
+            language: lang,
           });
         renderTurn(await resp.json());
       } finally {
@@ -1176,6 +1177,7 @@ HTML_SHELL = r"""<!doctype html>
       const resp = await postJson("/api/reviews/standalone", {
           target_name: document.getElementById("target_name").value,
           reviews,
+          language: lang,
         });
       const data = await resp.json();
       document.getElementById("review-output").textContent = JSON.stringify(data, null, 2);
